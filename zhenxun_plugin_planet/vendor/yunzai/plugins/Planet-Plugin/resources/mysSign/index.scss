@@ -1,0 +1,118 @@
+@charset "UTF-8";
+
+.sign-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+
+  .sign-status-left {
+    flex: 1;
+    min-width: 0;
+
+    .status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .status-text {
+      font-size: 0.84em;
+      font-weight: 700;
+      color: #fff6d6;
+    }
+  }
+
+  .today-award {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 203, 92, 0.2), rgba(93, 206, 169, 0.16));
+    border: 1px solid rgba(255, 209, 128, 0.45);
+    flex-shrink: 0;
+
+    .today-icon {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .today-tag {
+      font-size: 0.62em;
+      color: #a9e6d0;
+      font-weight: 700;
+    }
+
+    .today-name {
+      font-size: 0.8em;
+      font-weight: 800;
+      color: #ffe8a3;
+    }
+  }
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+
+  .award-cell {
+    position: relative;
+    padding: 7px 4px;
+    border-radius: 10px;
+    background: rgba(11, 23, 44, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+
+    &.is-signed {
+      background: rgba(52, 148, 118, 0.28);
+      border-color: rgba(143, 227, 200, 0.45);
+    }
+
+    &.is-today {
+      border-color: rgba(255, 210, 102, 0.85);
+      box-shadow: 0 0 10px rgba(255, 210, 102, 0.25);
+    }
+
+    .award-day {
+      font-size: 0.58em;
+      font-weight: 700;
+      color: rgba(215, 229, 247, 0.78);
+    }
+
+    .award-icon {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      margin: 3px auto;
+      display: block;
+    }
+
+    .award-name {
+      font-size: 0.6em;
+      color: #f3f7ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .award-cnt {
+      font-size: 0.58em;
+      font-weight: 700;
+      color: #ffe49b;
+      margin-top: 1px;
+    }
+
+    .signed-mark {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      font-size: 0.65em;
+      font-weight: 800;
+      color: #9ff7d6;
+    }
+  }
+}

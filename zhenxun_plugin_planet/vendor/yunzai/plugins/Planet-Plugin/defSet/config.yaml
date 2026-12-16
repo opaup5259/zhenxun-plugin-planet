@@ -1,0 +1,36 @@
+render:
+  scale: 100 # 渲染精度（50-200）
+recallMsg: 0 # 提示类消息自动撤回时间（秒），0为不撤回
+query:
+  others: true # 允许查询他人信息
+buttons:
+  enable: true # QQBot 环境下启用交互按钮（非 QQBot 自动回退）
+update:
+  autoCheck: true # 自动检查更新
+  cron: 0 0/10 * * * ? # 更新检查时间
+safety:
+  riskWords:
+    - 买号
+    - 卖号
+    - 现金交易
+    - 微信转账
+    - 支付宝转账
+    - 代练
+    - 外挂
+    - 脚本
+    - 刷金
+  whitelistWords:
+    - 菜价
+    - 组队
+    - 寄售
+    - 求购
+    - 邀请码
+  wishDailyLimit: 5 # 每人每日星念写入上限
+  ugcCooldownSec: 15 # UGC 写入最小冷却时间（秒）
+ai:
+  enableLlm: false # 是否启用可选 LLM 兜底
+  apiBase: "" # OpenAI 兼容 API 基地址
+  apiKey: "" # API Key
+  model: "gpt-4o-mini"
+experimental:
+  reservedCommands: false # 是否注册 F19/F20 待验证官方接口指令

@@ -1,0 +1,26 @@
+<div class="planet-header">
+  <div class="header-left">
+    <img class="logo" src="{{@sys.resourcesPath}}/common/images/logo.png" alt="Planet" />
+    <div class="title-wrap">
+      <div class="eyebrow">{{en || 'PETIT PLANET'}}</div>
+      <div class="main-title"{{if cnColor}} style="color:{{cnColor}}"{{/if}}>{{cn || '星布谷地'}}</div>
+      {{if subtitle}}
+      <div class="subtitle">{{subtitle}}</div>
+      {{/if}}
+    </div>
+  </div>
+  {{if banner && banner.kind === 'brand'}}
+  <div style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,210,127,.16),rgba(143,227,200,.12));border:1px solid rgba(255,210,127,.4);border-radius:14px;padding:8px 14px;">
+    <img src="{{@sys.resourcesPath}}/common/images/starlight-logo.png" style="width:36px;height:36px;flex:0 0 36px;border-radius:10px;object-fit:contain;border:1px solid rgba(255,210,127,.5);background:rgba(255,255,255,.06)"/>
+    <div style="line-height:1.15;">
+      <div style="font-size:17px;font-weight:800;color:#ffe4ad;">星光小站</div>
+      <div style="font-size:12px;font-weight:600;color:#cfe0d8;">sanha2333.cn</div>
+    </div>
+  </div>
+  {{/if}}
+</div>
+{{if banner && banner.kind === 'warn'}}
+<div style="margin:8px 4px 2px;background:linear-gradient(135deg,#ffcf4d,#ffb020);color:#3a2600;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(255,180,40,.35);">
+  <span style="font-size:18px;">⚠️</span><span>{{banner.text}}</span>
+</div>
+{{/if}}

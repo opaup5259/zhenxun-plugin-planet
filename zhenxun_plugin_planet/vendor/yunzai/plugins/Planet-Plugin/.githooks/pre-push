@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -e
+
+echo "[pre-push] Running pnpm check..."
+pnpm check
+
+echo "[pre-push] Running pnpm lint..."
+pnpm lint

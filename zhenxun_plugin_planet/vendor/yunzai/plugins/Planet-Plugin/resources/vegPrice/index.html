@@ -1,0 +1,67 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: 'VEGGIE MARKET',
+  cn: '今日菜价行情',
+  subtitle: round.roundLabel + ' ｜ 距离下一轮刷新约 ' + round.countdownText,
+  sourceLabel: sourceLabel,
+  isMock: isMock
+}) %>
+
+<div class="veg-table">
+  <div class="veg-head">
+    <span>作物</span>
+    <span>当前报价</span>
+    <span>前轮参考</span>
+    <span>涨跌幅</span>
+    <span>上报人</span>
+  </div>
+  {{each round.items item i}}
+  <div class="veg-row">
+    <span class="crop-name">{{item.crop}}</span>
+    <span class="crop-price">¥{{item.price}}</span>
+    <span class="crop-prev">¥{{item.prevPrice}}</span>
+    <span class="crop-chg {{item.trend === 'up' ? 'up' : item.trend === 'down' ? 'down' : 'flat'}}">
+      {{item.changePct > 0 ? '+' : ''}}{{item.changePct}}%
+    </span>
+    <span class="crop-rep">{{item.reporter || '社区玩家'}}</span>
+  </div>
+  {{/each}}
+</div>
+
+{{if focusCrop && cropRanking && cropRanking.length}}
+<div class="glass-panel history-box">
+  <div class="section-title">{{focusCrop.crop}} · 单种菜价排行</div>
+  <div class="veg-table" style="margin-top: 8px; margin-bottom: 0;">
+    <div class="veg-head">
+      <span>排名</span>
+      <span>作物</span>
+      <span>当前报价</span>
+      <span>涨跌幅</span>
+      <span>上报人</span>
+    </div>
+    {{each cropRanking row idx}}
+    <div class="veg-row">
+      <span class="crop-name">#{{idx + 1}}</span>
+      <span class="crop-name">{{row.crop}}</span>
+      <span class="crop-price">¥{{row.price}}</span>
+      <span class="crop-chg {{row.trend === 'up' ? 'up' : row.trend === 'down' ? 'down' : 'flat'}}">
+        {{row.changePct > 0 ? '+' : ''}}{{row.changePct}}%
+      </span>
+      <span class="crop-rep">{{row.reporter || '社区玩家'}}</span>
+    </div>
+    {{/each}}
+  </div>
+</div>
+{{/if}}
+
+<div class="glass-panel tip-line">
+  上报入口：前往星光小站（xbgd.sanha2333.cn）上传本轮菜价截图；群管理员可发送「p菜价订阅」开启刷新前提醒。
+</div>
+{{/block}}

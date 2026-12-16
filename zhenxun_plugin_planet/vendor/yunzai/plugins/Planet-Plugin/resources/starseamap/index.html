@@ -1,0 +1,102 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<style>
+.container::before{display:none!important;content:none!important}
+.container{background-image:none!important;background:linear-gradient(180deg,#0b1622 0%,#0e2233 60%,#0a141f 100%)!important}
+body{background:linear-gradient(180deg,#0b1622,#0a141f)!important}
+
+.ss-wrap{display:flex;flex-direction:column;gap:12px;padding:6px 4px;width:720px;box-sizing:border-box}
+.ss-region{font-size:22px;font-weight:800;color:#ffe4ad;letter-spacing:1px}
+.ss-map{width:712px;display:block;border-radius:14px;border:1px solid rgba(143,227,200,.35)}
+.ss-mapwrap{position:relative;width:712px;border-radius:14px;overflow:hidden;border:1px solid rgba(143,227,200,.35);background:#0a1622}
+.ss-mapbg{width:712px;display:block;filter:blur(2.8px) brightness(.42) saturate(.85) hue-rotate(-8deg)}
+.ss-scrim{position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 40%, rgba(9,20,30,.28), rgba(9,20,30,.72));}
+.ss-lb{position:absolute;transform:translate(-50%,-50%);background:rgba(8,18,30,.92);border:1.5px solid #ff6b6b;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:800;color:#fff7e6;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.ss-lb.blue{border-color:#5ea0ff}
+.ss-lb b{color:#ff6b6b;margin-right:4px}
+.ss-lb.blue b{color:#5ea0ff}
+.ss-lb.hl{border-color:#ffd24a;box-shadow:0 0 0 3px rgba(255,210,74,.35),0 0 16px rgba(255,210,74,.8)}
+.ss-cap{font-size:15px;font-weight:700;color:#eaf3ee;text-align:center}
+.ss-cap .r{color:#ff6b6b;font-weight:800}
+.ss-cap .b{color:#5ea0ff;font-weight:800}
+.ss-table{width:100%;border-collapse:collapse;background:rgba(14,26,38,.55);border-radius:12px;overflow:hidden}
+.ss-table th{background:rgba(185,140,255,.30);color:#fff2ff;font-size:15px;font-weight:800;padding:8px 6px;text-align:left}
+.ss-table{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC","Source Han Sans SC",sans-serif}
+.ss-table td{padding:8px 7px;border-bottom:1px solid rgba(255,255,255,.08);color:#f4faf6;font-size:15px;font-weight:600;vertical-align:top}
+.ss-table tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+.ss-table td.no{color:#ffd27f;font-weight:800;width:42px;text-align:center}
+.ss-table td.name{font-weight:800;color:#fff7e6;white-space:nowrap}
+.ss-table td.note{white-space:nowrap}
+.ss-table td.sp{font-size:14px;line-height:1.7;color:#e6f0fa;letter-spacing:.2px}
+.ss-note-reco{color:#c8a6ff;font-weight:800}
+.ss-note-star{color:#5fd0b8;font-weight:800}
+.ss-nei{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,210,127,.10);border:1px solid rgba(255,210,127,.3);border-radius:12px;padding:10px 14px}
+.ss-nei .lab{font-size:15px;font-weight:800;color:#ffe4ad}
+.ss-nei .n{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:20px;padding:4px 12px 4px 4px}
+.ss-nei .n img{width:36px;height:36px;border-radius:50%;object-fit:contain;background:rgba(0,0,0,.2)}
+.ss-nei .n span{font-size:15px;font-weight:700;color:#fff7e6}
+.ss-isl-title{font-size:26px;font-weight:800;color:#fff7e6;text-align:center}
+.ss-info{display:flex;gap:10px;flex-wrap:wrap}
+.ss-info .chip{font-size:15px;font-weight:700;color:#f4faf6;background:rgba(255,255,255,.08);border-radius:10px;padding:7px 12px}
+.ss-info .chip b{color:#ffd27f;margin-right:6px}
+.ss-sec{font-size:18px;font-weight:800;color:#ffe4ad;margin-top:2px}
+.ss-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ss-cell{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(143,227,200,.18);border-radius:10px;padding:7px 4px}
+.ss-cell img{width:52px;height:52px;object-fit:contain}
+.ss-cell .ph{width:52px;height:52px;border-radius:8px;background:rgba(143,227,200,.1);display:flex;align-items:center;justify-content:center}
+.ss-cell .ph svg{width:36px;height:36px}
+.ss-cell .nm{font-size:12px;font-weight:700;color:#fff7e6;margin-top:4px;text-align:center;line-height:1.2}
+.ss-empty{font-size:14px;color:#cfe0d8}
+</style>
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, { sys: sys, en: enTitle || 'STARSEA', cn: title || '星海地图', subtitle: subtitle, banner: { kind: 'warn', text: '数据来源于星布谷地三测，具体请以公测正式内容为准。' }, isMock: false }) %>
+{{if single}}
+<div class="ss-wrap">
+  <div class="ss-region">{{single.regionTitle}}</div>
+  <img class="ss-map" src="{{single.mapImg}}"/>
+  <div class="ss-isl-title">{{single.island.name}}</div>
+  <div class="ss-info">
+    <span class="chip"><b>编号</b>{{single.island.no}}</span>
+    <span class="chip"><b>类型</b>{{single.island.type}}</span>
+    <span class="chip"><b>特产</b>{{single.island.specialty}}</span>
+    {{if single.island.note}}<span class="chip"><b>备注</b>{{single.island.note}}</span>{{/if}}
+  </div>
+  {{if single.species && single.species.length}}
+  <div class="ss-sec">物种图鉴 · {{single.species.length}} 种</div>
+  <div class="ss-grid">
+    {{each single.species sp}}<div class="ss-cell">{{if sp.img}}<img src="{{sp.img}}"/>{{else}}<div class="ph"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="#8fe3c8" stroke-width="2" opacity="0.5"/><path d="M20 42c0-13 11-22 25-22 0 15-9 25-21 25-2 0-4-1.6-4-3z" fill="#8fe3c8"/></svg></div>{{/if}}<span class="nm">{{sp.name}}</span></div>{{/each}}
+  </div>
+  {{else}}
+  <div class="ss-empty">该岛物种明细整理中，暂展示类型：{{single.island.type}}。</div>
+  {{/if}}
+  {{if single.neighbors && single.neighbors.length}}
+  <div class="ss-nei"><span class="lab">可能出现友邻</span>{{each single.neighbors n}}<span class="n">{{if n.img}}<img src="{{n.img}}"/>{{/if}}<span>{{n.name}}</span></span>{{/each}}</div>
+  {{/if}}
+</div>
+{{else}}
+<div class="ss-wrap">
+  <div class="ss-region">{{region.title}}</div>
+  <img class="ss-map" src="{{region.mapImg}}"/>
+  <table class="ss-table">
+    <thead><tr><th>编号</th><th>星球名称</th><th>生物</th><th>特产</th><th>备注</th></tr></thead>
+    <tbody>
+    {{each region.islands it}}
+      <tr>
+        <td class="no">{{it.no}}</td>
+        <td class="name">{{it.name}}</td>
+        <td class="sp">{{each it.speciesLines ln}}<div>{{ln}}</div>{{/each}}</td>
+        <td>{{it.specialty}}</td>
+        <td class="note">{{if it.note && it.note !== '推荐先去'}}<span class="ss-note-star">{{it.note}}</span>{{/if}}</td>
+      </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  {{if region.neighbors && region.neighbors.length}}
+  <div class="ss-nei"><span class="lab">可能出现友邻</span>{{each region.neighbors n}}<span class="n">{{if n.img}}<img src="{{n.img}}"/>{{/if}}<span>{{n.name}}</span></span>{{/each}}</div>
+  {{/if}}
+</div>
+{{/if}}
+{{/block}}

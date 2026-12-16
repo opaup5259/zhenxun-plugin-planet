@@ -1,0 +1,48 @@
+.rank-table {
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(12, 24, 46, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.rank-table .rank-head,
+.rank-table .rank-row {
+  display: grid;
+  grid-template-columns: 0.6fr 1.3fr 0.9fr 1fr 0.8fr 1.2fr;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 8px;
+}
+.rank-table .rank-head {
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.74em;
+  font-weight: 700;
+  color: #ffe39b;
+}
+.rank-table .rank-row {
+  font-size: 0.8em;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rank-table .rank-row .pos {
+  font-weight: 800;
+  color: #a9c7e8;
+}
+.rank-table .rank-row .pos.top {
+  color: #ffd97d;
+}
+.rank-table .rank-row .sp {
+  font-weight: 700;
+  color: #ffffff;
+}
+.rank-table .rank-row .cat {
+  font-size: 0.86em;
+  color: #a9e6d0;
+}
+.rank-table .rank-row .sz {
+  font-weight: 800;
+  color: #ffcf6e;
+}
+.rank-table .rank-row .pl {
+  color: rgba(235, 243, 255, 0.85);
+}
+
+/*# sourceMappingURL=index.css.map */

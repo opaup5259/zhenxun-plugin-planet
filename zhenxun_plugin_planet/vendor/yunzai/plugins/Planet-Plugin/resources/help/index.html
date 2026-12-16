@@ -1,0 +1,45 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: 'PLANET HELPER',
+  cn: focusTitle || '星布谷地指令帮助',
+  subtitle: '前缀：p / pp / planet / #星布谷地 / #杏鲍菇 ｜ 发送 p帮助 <模块名> 查看分组 ｜ v' + version
+}) %>
+
+{{each helpData mod i}}
+<div class="help-section">
+  <div class="sec-head">
+    <span class="sec-icon">{{mod.icon}}</span>
+    <span class="sec-title">{{mod.title}}</span>
+    <span class="sec-count">{{mod.items.length}} 项</span>
+  </div>
+  <div class="cmd-grid">
+    {{each mod.items item j}}
+    <div class="cmd-card">
+      <div class="cmd-name">
+        <span>{{item.title}}</span>
+        {{if item.needBind}}
+        <span class="badge gold">需绑定</span>
+        {{/if}}
+        {{if item.adminOnly}}
+        <span class="badge warn">管理</span>
+        {{/if}}
+      </div>
+      <div class="cmd-tags">
+        {{each item.commands cmd k}}
+        <span class="cmd-tag">p{{cmd}}</span>
+        {{/each}}
+      </div>
+      <div class="cmd-desc">{{item.desc}}</div>
+    </div>
+    {{/each}}
+  </div>
+</div>
+{{/each}}
+{{/block}}

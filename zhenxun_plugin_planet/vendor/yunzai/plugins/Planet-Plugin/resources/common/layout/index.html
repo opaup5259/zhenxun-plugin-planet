@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet-Plugin</title>
+    <link rel="stylesheet" type="text/css" href="{{@sys.resourcesPath}}/common/style/index.css">
+    <link rel="stylesheet" type="text/css" href="{{@sys.resourcesPath}}/common/layout/index.css" />
+    {{block 'css'}}
+    {{/block}}
+  </head>
+
+  <body {{@sys.scale}}>
+    <div class="container" id="container">
+      {{block 'main'}}{{/block}}
+      <div class="footer-meta">
+        <div class="disclaimer">{{sys.disclaimer}}</div>
+        <div class="copyright">{{@sys.createdby}}</div>
+      </div>
+    </div>
+  </body>
+
+</html>

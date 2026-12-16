@@ -1,0 +1,12 @@
+vegPriceCron: "0 50 7,19 * * ?" # 每日 07:50 / 19:50 菜价刷新前提醒
+dailyGuideCron: "0 30 8 * * ?" # 每日 08:30 开荒/必做提醒
+newsCron: "0 0/30 * * * ?" # 每 30 分钟检查米游社资讯（受最小间隔与退避控制）
+birthdayCron: "0 0 9 * * ?" # 每日 09:00 检查友邻生日
+vegPriceRounds:
+  - "08:00"
+  - "20:00"
+remindMinutesBefore: 10
+vegPriceGroups: []
+dailyGuideGroups: []
+newsGroups: []
+birthdayGroups: []

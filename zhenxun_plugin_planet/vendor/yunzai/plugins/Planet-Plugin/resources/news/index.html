@@ -1,0 +1,50 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: enTitle || 'PLANET NEWS',
+  cn: title || '星布谷地米游社资讯',
+  subtitle: subtitle,
+  sourceLabel: sourceLabel,
+  isMock: isMock
+}) %>
+
+<div class="news-list">
+  {{each items item idx}}
+  <div class="glass-panel news-card">
+    {{if item.cover}}
+    <div class="news-cover-wrap">
+      <img class="news-cover" src="{{item.cover}}" alt="{{item.title}}" />
+    </div>
+    {{/if}}
+    <div class="news-body">
+      <div class="news-head">
+        {{if item.isTop}}
+        <span class="badge warn">置顶</span>
+        {{/if}}
+        <span class="badge {{item.badgeType || 'mint'}}">{{item.badge}}</span>
+        {{if item.author}}
+        <span class="news-author">{{item.author}}</span>
+        {{/if}}
+        <span class="news-time">{{item.publishedText}}</span>
+      </div>
+      <div class="news-title">{{item.title}}</div>
+      <div class="news-summary">{{item.summary}}</div>
+      <div class="news-footer">
+        <span class="news-origin">{{item.origin}}{{if item.statsText}} · {{item.statsText}}{{/if}}</span>
+        <span class="news-url">{{item.url}}</span>
+      </div>
+    </div>
+  </div>
+  {{/each}}
+</div>
+
+{{if notice}}
+<div class="notice-banner">{{notice}}</div>
+{{/if}}
+{{/block}}

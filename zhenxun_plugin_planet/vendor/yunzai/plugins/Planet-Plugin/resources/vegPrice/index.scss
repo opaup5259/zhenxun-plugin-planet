@@ -1,0 +1,97 @@
+@charset "UTF-8";
+
+.veg-table {
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(12, 24, 46, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 12px;
+
+  .veg-head,
+  .veg-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .veg-head {
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0.74em;
+    font-weight: 700;
+    color: #ffe39b;
+  }
+
+  .veg-row {
+    font-size: 0.82em;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    .crop-name {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .crop-price {
+      font-weight: 800;
+      color: #fff3c4;
+    }
+
+    .crop-prev {
+      color: rgba(215, 229, 247, 0.72);
+    }
+
+    /* 涨红跌绿：遵循国内行情惯例 */
+    .crop-chg {
+      font-weight: 800;
+
+      &.up {
+        color: #ff6b6b;
+      }
+
+      &.down {
+        color: #4ee39c;
+      }
+
+      &.flat {
+        color: #cbd5e1;
+      }
+    }
+
+    .crop-rep {
+      font-size: 0.84em;
+      color: rgba(215, 229, 247, 0.76);
+    }
+  }
+}
+
+.history-bars {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+
+  .bar-item {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+
+    .bar-val {
+      font-size: 0.9em;
+      font-weight: 800;
+      color: #ffd97d;
+    }
+
+    .bar-label {
+      font-size: 0.66em;
+      color: rgba(215, 229, 247, 0.76);
+      margin-top: 2px;
+    }
+  }
+}
+
+.tip-line {
+  font-size: 0.72em;
+  color: rgba(226, 238, 252, 0.88);
+}

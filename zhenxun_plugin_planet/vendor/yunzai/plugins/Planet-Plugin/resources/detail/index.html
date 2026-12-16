@@ -1,0 +1,59 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<style>
+.dt-wrap{display:flex;flex-direction:column;gap:14px;padding:8px 4px}
+.dt-hero{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(255,210,127,.10),rgba(143,227,200,.08));border:1px solid rgba(255,210,127,.25);border-radius:16px;padding:16px 20px}
+.dt-hero img{width:132px;height:132px;border-radius:16px;object-fit:contain;background:rgba(0,0,0,.22)}
+.dt-hero .ph{width:132px;height:132px;border-radius:16px;background:rgba(143,227,200,.10);display:flex;align-items:center;justify-content:center}
+.dt-hero .ph svg{width:88px;height:88px}
+.dt-hero .h-name{font-size:30px;font-weight:800;color:#fff7e6}
+.dt-hero .h-sub{font-size:16px;color:#cfe0d8;margin-top:8px;font-weight:600}
+.dt-sec{background:rgba(255,255,255,.06);border:1px solid rgba(143,227,200,.18);border-radius:14px;padding:14px 16px}
+.dt-sec .t{font-size:18px;font-weight:800;color:#ffe4ad;margin-bottom:10px}
+.dt-kv{display:flex;flex-wrap:wrap;gap:10px}
+.dt-kv .kv{font-size:15px;font-weight:600;color:#f4faf6;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px}
+.dt-kv .kv b{color:#ffd27f;font-weight:800;margin-right:8px}
+.dt-kv .kv.grade-S{background:rgba(255,210,74,.22);border:1px solid rgba(255,210,74,.5)} .dt-kv .kv.grade-S b,.dt-kv .kv.grade-S{color:#ffd24a}
+.dt-kv .kv.grade-A{background:rgba(185,140,255,.22);border:1px solid rgba(185,140,255,.5)} .dt-kv .kv.grade-A b,.dt-kv .kv.grade-A{color:#c8a6ff}
+.dt-kv .kv.grade-B{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45)} .dt-kv .kv.grade-B b,.dt-kv .kv.grade-B{color:#ffffff}
+.dt-desc{font-size:16px;font-weight:500;color:#eaf3ee;line-height:1.75;white-space:pre-wrap}
+.dt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dt-item{background:rgba(255,255,255,.06);border:1px solid rgba(143,227,200,.18);border-radius:10px;padding:8px;text-align:center}
+.dt-item .dt-thumb{width:46px;height:46px;object-fit:contain;background:rgba(0,0,0,.18);border-radius:8px;margin:0 auto 4px}
+.dt-item .n{font-size:14px;color:#fff7e6;font-weight:700}
+.dt-item .m{font-size:12px;color:#cfe0d8;margin-top:3px}
+</style>
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, { sys: sys, en: enTitle || 'CODEX', cn: title || '详情', cnColor: titleColor, subtitle: subtitle, banner: banner || { kind: 'warn', text: '数据来源于星布谷地三测，具体请以公测正式内容为准。' }, isMock: false }) %>
+<div class="dt-wrap">
+  <div class="dt-hero">
+    {{if img}}<img src="{{img}}"/>{{else}}<div class="ph"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="#8fe3c8" stroke-width="2" opacity="0.5"/><path d="M20 42c0-13 11-22 25-22 0 15-9 25-21 25-2 0-4-1.6-4-3z" fill="#8fe3c8"/><path d="M23 45c6-11 15-17 24-20" stroke="#123028" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>{{/if}}
+    <div>
+      <div class="h-name"{{if titleColor}} style="color:{{titleColor}}"{{/if}}>{{title}}</div>
+      <div class="h-sub">{{subtitle}}</div>
+    </div>
+  </div>
+  {{if rows && rows.length}}
+  <div class="dt-sec">
+    <div class="t">属性</div>
+    <div class="dt-kv">
+      {{each rows r}}<span class="kv {{if r.grade}}grade-{{r.grade}}{{/if}}"><b>{{r.label}}</b>{{r.value}}</span>{{/each}}
+    </div>
+  </div>
+  {{/if}}
+  {{if desc}}
+  <div class="dt-sec"><div class="t">介绍</div><div class="dt-desc">{{desc}}</div></div>
+  {{/if}}
+  {{each groups g}}
+  <div class="dt-sec">
+    <div class="t">{{g.label}}{{if g.count}} · {{g.count}}{{/if}}</div>
+    <div class="dt-grid">
+      {{each g.items it}}<div class="dt-item">{{if it.img}}<img class="dt-thumb" src="{{it.img}}"/>{{/if}}<div class="n"{{if it.color}} style="color:{{it.color}}"{{/if}}>{{it.name}}</div>{{if it.meta}}<div class="m">{{it.meta}}</div>{{/if}}</div>{{/each}}
+    </div>
+  </div>
+  {{/each}}
+</div>
+{{/block}}

@@ -1,0 +1,57 @@
+@charset "UTF-8";
+
+.rank-table {
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(12, 24, 46, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  .rank-head,
+  .rank-row {
+    display: grid;
+    grid-template-columns: 0.6fr 1.3fr 0.9fr 1fr 0.8fr 1.2fr;
+    align-items: center;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .rank-head {
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0.74em;
+    font-weight: 700;
+    color: #ffe39b;
+  }
+
+  .rank-row {
+    font-size: 0.8em;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    .pos {
+      font-weight: 800;
+      color: #a9c7e8;
+
+      &.top {
+        color: #ffd97d;
+      }
+    }
+
+    .sp {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .cat {
+      font-size: 0.86em;
+      color: #a9e6d0;
+    }
+
+    .sz {
+      font-weight: 800;
+      color: #ffcf6e;
+    }
+
+    .pl {
+      color: rgba(235, 243, 255, 0.85);
+    }
+  }
+}

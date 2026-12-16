@@ -1,0 +1,80 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: enTitle || 'MYS PLANET PROFILE',
+  cn: title || '星布谷地名片',
+  subtitle: subtitle,
+  sourceLabel: sourceLabel
+}) %>
+
+{{if galaxyName || (cardStats && cardStats.length)}}
+<div class="glass-panel record-card">
+  {{if galaxyName}}
+  <div class="galaxy-bar">
+    <span class="galaxy-lbl">当前星系</span>
+    <span class="badge mint">{{galaxyName}}</span>
+  </div>
+  {{/if}}
+  {{if cardStats && cardStats.length}}
+  <div class="card-stats-grid">
+    {{each cardStats item idx}}
+    <div class="card-stat-box">
+      <div class="card-stat-val">{{item.value}}</div>
+      <div class="card-stat-name">{{item.name}}</div>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+</div>
+{{/if}}
+
+{{if collectionSummary || (categoryStats && categoryStats.length)}}
+<div class="glass-panel collection-panel">
+  {{if collectionSummary}}
+  <div class="collection-summary">
+    <div class="collection-title">{{collectionSummary.title}}</div>
+    <div class="collection-metrics">
+      {{if collectionSummary.score}}
+      <div class="metric-item">
+        <span class="metric-lbl">收藏值</span>
+        <span class="metric-val">{{collectionSummary.score}}</span>
+      </div>
+      {{/if}}
+      {{if collectionSummary.collected}}
+      <div class="metric-item">
+        <span class="metric-lbl">已收集</span>
+        <span class="metric-val">{{collectionSummary.collected}}</span>
+      </div>
+      {{/if}}
+      {{if collectionSummary.rate}}
+      <div class="metric-item">
+        <span class="metric-lbl">收集度</span>
+        <span class="metric-val">{{collectionSummary.rate}}</span>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+  {{/if}}
+  {{if categoryStats && categoryStats.length}}
+  <div class="category-grid">
+    {{each categoryStats item idx}}
+    <div class="card-stat-box">
+      <div class="card-stat-val">{{item.value}}</div>
+      <div class="card-stat-name">{{item.name}}</div>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+</div>
+{{/if}}
+
+{{if notice}}
+<div class="notice-banner">{{notice}}</div>
+{{/if}}
+{{/block}}

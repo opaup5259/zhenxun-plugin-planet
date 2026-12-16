@@ -1,0 +1,17 @@
+{
+  "name": "zhenxun-plugin-planet",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "zhenxun_bot 外层适配：通过 Node 桥接原样运行 Planet-Plugin (Yunzai) 的编译产物",
+  "dependencies": {
+    "art-template": "^4.13.4",
+    "chokidar": "^4.0.3",
+    "lodash": "^4.17.21",
+    "md5": "^2.3.0",
+    "node-schedule": "^2.1.2",
+    "puppeteer-core": "^23.11.1",
+    "source-map-support": "^0.5.21",
+    "yaml": "^2.8.0"
+  }
+}

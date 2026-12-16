@@ -1,0 +1,58 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<style>
+.fl-wrap{display:flex;flex-direction:column;gap:14px;padding:6px 2px}
+.fl-sec-t{font-size:19px;font-weight:800;color:#ffe4ad;margin:6px 0}
+.fl-path{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.fl-node{display:flex;flex-direction:column;align-items:center;width:96px}
+.fl-node img{width:82px;height:82px;object-fit:contain;background:rgba(0,0,0,.2);border-radius:10px}
+.fl-node .ph{width:72px;height:72px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#0c1a2b;background:linear-gradient(135deg,#8fe3c8,#6fb6ff)}
+.fl-node .nm{font-size:13px;font-weight:700;color:#fff7e6;margin-top:4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.fl-op{font-size:22px;color:#ffd27f;font-weight:800}
+.fl-res{flex:1;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.fl-res .info{text-align:right}
+.fl-res .info .q{font-size:14px;font-weight:700;color:#ffe4ad}
+.fl-res .info .f{font-size:12.5px;color:#cfe0d8}
+.fl-res img{width:80px;height:80px;object-fit:contain;background:rgba(255,255,255,.06);border-radius:10px}
+.fl-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.fl-cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px;text-align:center}
+.fl-cell img{width:64px;height:64px;object-fit:contain}
+.fl-cell .n{font-size:13px;font-weight:700;color:#fff7e6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, { sys: sys, en: enTitle || 'FLOWERS', cn: title || '花卉', subtitle: subtitle, sourceLabel: sourceLabel, isMock: false }) %>
+<div class="fl-wrap">
+  {{if paths && paths.length}}
+  <div class="fl-sec-t">杂交路线图 · {{paths.length}}</div>
+  {{each paths it}}
+  <div class="fl-path">
+    <div class="fl-node">
+      {{if it.p1Img}}<img src="{{it.p1Img}}"/>{{else}}<div class="ph"><svg viewBox="0 0 64 64" style="width:56px;height:56px"><circle cx="32" cy="32" r="30" fill="none" stroke="#8fe3c8" stroke-width="2" opacity="0.5"/><path d="M20 42c0-13 11-22 25-22 0 15-9 25-21 25-2 0-4-1.6-4-3z" fill="#8fe3c8"/></svg></div>{{/if}}
+      <span class="nm">{{it.p1 || '—'}}</span>
+    </div>
+    <span class="fl-op">×</span>
+    <div class="fl-node">
+      {{if it.p2Img}}<img src="{{it.p2Img}}"/>{{else}}<div class="ph">{{it.p2 ? it.p2[0] : '?'}}</div>{{/if}}
+      <span class="nm">{{it.p2 || '—'}}</span>
+    </div>
+    <span class="fl-op">→</span>
+    <div class="fl-res">
+      <div class="info"><div class="q">{{it.quality || ''}}{{it.grade ? ' · ' + it.grade : ''}}</div><div class="f">{{it.formula || ''}}</div></div>
+      {{if it.resultImg}}<img src="{{it.resultImg}}"/>{{else}}<div class="ph"><svg viewBox="0 0 64 64" style="width:56px;height:56px"><circle cx="32" cy="32" r="30" fill="none" stroke="#8fe3c8" stroke-width="2" opacity="0.5"/><path d="M20 42c0-13 11-22 25-22 0 15-9 25-21 25-2 0-4-1.6-4-3z" fill="#8fe3c8"/></svg></div>{{/if}}
+    </div>
+  </div>
+  {{/each}}
+  {{/if}}
+  {{if others && others.length}}
+  <div class="fl-sec-t">基础花卉 · {{others.length}}</div>
+  <div class="fl-grid">
+    {{each others it}}
+    <div class="fl-cell">{{if it.img}}<img src="{{it.img}}"/>{{/if}}<div class="n">{{it.name}}</div></div>
+    {{/each}}
+  </div>
+  {{/if}}
+</div>
+{{/block}}

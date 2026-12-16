@@ -1,0 +1,55 @@
+.neighbor-card {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 12px 15px;
+  margin-bottom: 12px;
+}
+.neighbor-card .n-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.neighbor-card .n-head .n-name {
+  font-size: 1.1em;
+  font-weight: 800;
+  color: #fff6d1;
+}
+.neighbor-card .n-head .n-job {
+  font-size: 0.74em;
+  color: #a9e6d0;
+  margin-left: 8px;
+}
+.neighbor-card .n-head .n-badges {
+  display: flex;
+  gap: 6px;
+}
+.neighbor-card .n-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 14px;
+  font-size: 0.75em;
+  background: rgba(11, 23, 44, 0.45);
+  padding: 9px 12px;
+  border-radius: 10px;
+  line-height: 1.45;
+}
+.neighbor-card .n-grid .full {
+  grid-column: 1/-1;
+}
+.neighbor-card .n-grid .k {
+  color: #9ce6cd;
+  font-weight: 700;
+}
+.neighbor-card .n-foot {
+  margin-top: 8px;
+  font-size: 0.66em;
+  color: rgba(215, 229, 247, 0.72);
+  display: flex;
+  justify-content: space-between;
+}
+
+/*# sourceMappingURL=index.css.map */

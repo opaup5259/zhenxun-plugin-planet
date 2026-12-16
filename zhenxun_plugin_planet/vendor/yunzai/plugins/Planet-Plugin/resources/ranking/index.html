@@ -1,0 +1,38 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: 'GIANT RANKING',
+  cn: title || '星布谷地巨物排行榜',
+  subtitle: subtitle || '按尺寸降序排列 · 同玩家同物种保留最大值',
+  sourceLabel: sourceLabel,
+  banner: banner || { kind: 'brand' },
+  isMock: isMock
+}) %>
+
+<div class="rank-table">
+  <div class="rank-head">
+    <span>名次</span>
+    <span>物种</span>
+    <span>类别</span>
+    <span>尺寸</span>
+    <span>捕获次数</span>
+    <span>记录保持者</span>
+  </div>
+  {{each entries row idx}}
+  <div class="rank-row">
+    <span class="pos {{idx < 3 ? 'top' : ''}}">#{{idx + 1}}</span>
+    <span class="sp">{{if row.img}}<img src="{{row.img}}" style="width:26px;height:26px;object-fit:contain;vertical-align:middle;margin-right:6px;border-radius:6px;background:rgba(255,255,255,.06)"/>{{/if}}{{row.species}}</span>
+    <span class="cat">{{row.category}}</span>
+    <span class="sz">{{row.sizeCm}} cm</span>
+    <span class="cnt">{{row.catchCount || 1}} 次</span>
+    <span class="pl">{{row.playerName}}</span>
+  </div>
+  {{/each}}
+</div>
+{{/block}}

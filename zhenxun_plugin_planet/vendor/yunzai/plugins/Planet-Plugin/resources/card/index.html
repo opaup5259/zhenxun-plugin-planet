@@ -1,0 +1,49 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: enTitle || 'PLANET CARD',
+  cn: title || '信息面板',
+  subtitle: subtitle,
+  sourceLabel: sourceLabel,
+  banner: banner,
+  isMock: isMock
+}) %>
+
+{{each sections sec i}}
+<div class="glass-panel card-sec">
+  {{if sec.title}}
+  <div class="section-title">
+    <span>{{sec.title}}</span>
+    {{if sec.badge}}
+    <span class="badge {{sec.badgeType || 'mint'}}">{{sec.badge}}</span>
+    {{/if}}
+  </div>
+  {{/if}}
+  {{if sec.rows && sec.rows.length}}
+  <div class="kv-list">
+    {{each sec.rows row j}}
+    <div class="kv-row">
+      {{if row.label}}
+      <span class="kv-label">{{row.label}}</span>
+      {{/if}}
+      <span class="kv-val">{{row.value}}</span>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{if sec.note}}
+  <div class="sec-note">{{sec.note}}</div>
+  {{/if}}
+</div>
+{{/each}}
+
+{{if notice}}
+<div class="notice-banner">{{notice}}</div>
+{{/if}}
+{{/block}}

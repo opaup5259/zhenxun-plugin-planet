@@ -1,0 +1,69 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: enTitle || 'MYS DAILY SIGN',
+  cn: title || '米游社每日签到',
+  subtitle: subtitle,
+  sourceLabel: sourceLabel
+}) %>
+
+<div class="glass-panel sign-summary">
+  <div class="sign-status-left">
+    <div class="status-badges">
+      {{if justSigned}}
+      <span class="badge mint">签到成功</span>
+      {{else if isSignedToday}}
+      <span class="badge gold">今日已签</span>
+      {{else}}
+      <span class="badge blue">待签到</span>
+      {{/if}}
+      {{if totalSigned > 0}}
+      <span class="badge mint">本月累计 {{totalSigned}} 天</span>
+      {{/if}}
+      {{if missedDays > 0}}
+      <span class="badge warn">漏签 {{missedDays}} 天</span>
+      {{/if}}
+    </div>
+    <div class="status-text">{{statusText}}</div>
+  </div>
+  {{if todayAward}}
+  <div class="today-award">
+    {{if todayAward.icon}}
+    <img class="today-icon" src="{{todayAward.icon}}" alt="{{todayAward.name}}" />
+    {{/if}}
+    <div>
+      <div class="today-tag">第 {{todayAward.day}} 天奖励</div>
+      <div class="today-name">{{todayAward.name}} ×{{todayAward.cnt}}</div>
+    </div>
+  </div>
+  {{/if}}
+</div>
+
+<div class="glass-panel">
+  <div class="section-title">
+    <span>本月签到日历</span>
+    <span class="badge gold">共 {{awards.length}} 天</span>
+  </div>
+  <div class="awards-grid">
+    {{each awards item idx}}
+    <div class="award-cell {{if item.signed}}is-signed{{/if}} {{if item.isToday}}is-today{{/if}}">
+      <div class="award-day">D{{item.day}}</div>
+      {{if item.icon}}
+      <img class="award-icon" src="{{item.icon}}" alt="{{item.name}}" />
+      {{/if}}
+      <div class="award-name">{{item.name}}</div>
+      <div class="award-cnt">×{{item.cnt}}</div>
+      {{if item.signed}}
+      <div class="signed-mark">✓</div>
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+</div>
+{{/block}}

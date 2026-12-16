@@ -1,0 +1,56 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<style>
+.dl-wrap{display:flex;flex-direction:column;gap:14px;padding:8px 4px}
+.dl-hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,rgba(255,210,127,.10),rgba(143,227,200,.08));border:1px solid rgba(255,210,127,.25);border-radius:16px;padding:14px 18px}
+.dl-hero img{width:104px;height:104px;border-radius:14px;object-fit:contain;background:rgba(0,0,0,.2)}
+.dl-hero .h-name{font-size:26px;font-weight:800;color:#fff7e6}
+.dl-hero .h-sub{font-size:15px;color:#cfe0d8;margin-top:8px}
+.section-title{font-size:18px;font-weight:800;color:#fff2d6}
+.dl-grid{display:grid;gap:10px}
+.dl-item{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(143,227,200,.22);border-radius:12px;padding:8px 6px;overflow:hidden}
+.dl-thumb{width:76px;height:76px;border-radius:10px;object-fit:contain;background:rgba(0,0,0,.18)}
+.dl-ph{width:76px;height:76px;border-radius:10px;background:rgba(143,227,200,.10);display:flex;align-items:center;justify-content:center}
+.dl-ph svg{width:52px;height:52px}
+.dl-name{font-size:15px;font-weight:800;color:#fff7e6;margin-top:6px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.dl-meta{font-size:12.5px;font-weight:600;color:#bcd2ca;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;margin-top:2px}
+.dl-line{font-size:12.5px;font-weight:600;color:#d6e6df;line-height:1.55;text-align:left;width:100%;margin-top:2px;word-break:break-all}
+.dl-item.al{ align-items:stretch}
+.dl-tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:9px;background:rgba(255,210,127,.18);color:#ffd27f;margin-left:8px}
+.dl-empty{padding:24px;text-align:center;color:#cfe0d8;font-size:15px}
+.dl-warn{margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(255,90,90,.12);border:1px solid rgba(255,120,120,.45);color:#ffd7d7;font-size:13px;line-height:1.6;font-weight:600}
+.dl-grid.compact .dl-item{padding:5px 4px}
+.dl-grid.compact .dl-thumb,.dl-grid.compact .dl-ph{width:58px;height:58px}
+.dl-grid.compact .dl-ph svg{width:38px;height:38px}
+.dl-grid.compact .dl-name{font-size:12.5px;margin-top:4px}
+.dl-grid.compact{gap:7px}
+.dl-grid.compact + .dl-grid.compact{margin-top:10px}
+.dl-foot{margin-top:4px;font-size:13px;color:#cfe0d8;text-align:right}
+</style>
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, { sys: sys, en: enTitle || 'PLANET LIST', cn: title || '列表', subtitle: subtitle, banner: banner, isMock: false }) %>
+<div class="dl-wrap">
+  {{if hero && hero.img}}
+  <div class="dl-hero"><img src="{{hero.img}}"/><div><div class="h-name"{{if hero.color}} style="color:{{hero.color}}"{{/if}}>{{hero.name}}</div><div class="h-sub">{{hero.sub}}</div></div></div>
+  {{/if}}
+  {{if !groups || groups.length === 0}}<div class="dl-empty">暂无数据</div>{{/if}}
+  {{each groups g}}
+  {{if g.label}}<div class="section-title"><span>{{g.label}}</span>{{if g.count}}<span class="dl-tag">{{g.count}}</span>{{/if}}</div>{{/if}}
+  <div class="dl-grid{{if compact}} compact{{/if}}" style="grid-template-columns:repeat({{cols || 6}},1fr)">
+    {{each g.items it}}
+    <div class="dl-item">
+      {{if it.img}}<img class="dl-thumb" src="{{it.img}}"/>{{else}}<div class="dl-ph"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="#8fe3c8" stroke-width="2" opacity="0.5"/><path d="M20 42c0-13 11-22 25-22 0 15-9 25-21 25-2 0-4-1.6-4-3z" fill="#8fe3c8"/><path d="M23 45c6-11 15-17 24-20" stroke="#123028" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>{{/if}}
+      <span class="dl-name"{{if it.color}} style="color:{{it.color}}"{{/if}}>{{it.name}}</span>
+      {{if it.meta}}<span class="dl-meta">{{it.meta}}</span>{{/if}}
+      {{each it.lines ln}}<span class="dl-line">{{ln}}</span>{{/each}}
+    </div>
+    {{/each}}
+  </div>
+  {{/each}}
+  {{if warnText}}<div class="dl-warn">⚠ {{warnText}}</div>{{/if}}
+  {{if foot}}<div class="dl-foot">{{foot}}</div>{{/if}}
+</div>
+{{/block}}

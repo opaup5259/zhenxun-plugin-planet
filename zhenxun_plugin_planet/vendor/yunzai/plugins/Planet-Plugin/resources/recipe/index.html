@@ -1,0 +1,63 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: 'COOKBOOK',
+  cn: title || '星布谷地菜谱图鉴',
+  subtitle: subtitle || '菜谱食材、品质槽位、厨具与增益详情',
+  sourceLabel: sourceLabel,
+  isMock: isMock
+}) %>
+
+{{each recipes r i}}
+<div class="recipe-card">
+  <div class="recipe-top">
+    <div class="recipe-title-row">
+      <span class="recipe-name">{{r.name}}</span>
+      {{if r.enName}}
+      <span class="en-name">{{r.enName}}</span>
+      {{/if}}
+    </div>
+    <div class="recipe-badges">
+      <span class="badge gold">{{r.category}}</span>
+      <span class="badge mint">Lv.{{r.level}}</span>
+      <span class="badge blue">{{r.cooker}}</span>
+      <span class="badge">体力 +{{r.stamina}}</span>
+    </div>
+  </div>
+
+  <div class="recipe-body">
+    <div class="block-label">食材槽位</div>
+    <div class="slots">
+      {{each r.slots s j}}
+      <div class="slot-pill">
+        <span class="slot-type">{{s.type}}</span>
+        <span class="slot-qual {{s.quality === '金' ? 'q-gold' : s.quality === '紫' ? 'q-purple' : 'q-norm'}}">{{s.quality}}</span>
+        <span class="slot-items">{{s.anyOf ? s.anyOf.join(' / ') : s.type}}</span>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="block-label">增益效果</div>
+    <div class="effects">
+      {{each r.effects ef k}}
+      <div class="effect-row">
+        <span class="ef-name">{{ef.name}}（{{ef.tier}}）</span>
+        <span class="ef-desc">{{ef.desc}}</span>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="recipe-meta">
+      <span>解锁：{{r.unlock}}</span>
+      <span>{{r.verified === 'unverified' ? '待公测核对' : '测试期数据'}}</span>
+    </div>
+  </div>
+</div>
+{{/each}}
+{{/block}}

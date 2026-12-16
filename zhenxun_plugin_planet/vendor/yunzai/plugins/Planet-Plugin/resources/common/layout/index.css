@@ -1,0 +1,66 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+  transform-origin: 0 0;
+  font-size: 20px;
+  width: 860px;
+  color: #f4f7fb;
+}
+
+.container {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  background: linear-gradient(180deg, #101e38 0%, #142c4a 55%, #0f1d34 100%);
+  padding: 20px 24px 16px;
+}
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/banner.png") no-repeat center center;
+  background-size: cover;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+.container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-meta {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+.footer-meta .disclaimer {
+  font-size: 0.62em;
+  color: rgba(226, 236, 249, 0.72);
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+.footer-meta .copyright {
+  font-size: 0.68em;
+  color: rgba(210, 224, 242, 0.82);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35em;
+}
+.footer-meta .copyright .highlight {
+  color: #ffe391;
+  font-weight: 700;
+}
+.footer-meta .copyright .ver {
+  color: #8be4c7;
+  font-weight: 600;
+}
+
+/*# sourceMappingURL=index.css.map */

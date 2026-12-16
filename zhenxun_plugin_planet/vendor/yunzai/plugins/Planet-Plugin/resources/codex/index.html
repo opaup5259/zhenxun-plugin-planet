@@ -1,0 +1,41 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: 'PLANET CODEX',
+  cn: title || '星谷图鉴',
+  subtitle: subtitle || '物品 · 生物 · 服装 · 菜谱 · 友邻 · 星屿 · 花朵杂交统一检索',
+  sourceLabel: sourceLabel,
+  isMock: isMock
+}) %>
+
+{{each entries entry i}}
+<div class="codex-card">
+  <div class="codex-head">
+    <div class="name-group">
+      <span class="badge">{{entry.kindLabel}}</span>
+      <span class="item-name">{{entry.name}}</span>
+      {{if entry.aliases && entry.aliases.length}}
+      <span class="aliases">别名：{{entry.aliases.join(' / ')}}</span>
+      {{/if}}
+    </div>
+    <div class="tags">
+      {{each entry.badges b j}}
+      <span class="badge {{b.type || ''}}">{{b.text}}</span>
+      {{/each}}
+    </div>
+  </div>
+
+  <div class="obtain-grid">
+    {{each entry.rows row k}}
+    <div class="{{row.full ? 'full' : ''}}"><span class="k">{{row.label}}：</span>{{row.value}}</div>
+    {{/each}}
+  </div>
+</div>
+{{/each}}
+{{/block}}

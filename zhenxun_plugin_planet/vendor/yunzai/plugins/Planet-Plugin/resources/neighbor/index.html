@@ -1,0 +1,45 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<link rel="stylesheet" href="{{@sys.currentPath}}/index.css">
+{{/block}}
+
+{{block 'main'}}
+<% include(sys.header, {
+  sys: sys,
+  en: 'NEIGHBORS',
+  cn: title || '星布谷地友邻手册',
+  subtitle: subtitle || '友邻职业定位、喜好礼物、专属委托与生日提醒',
+  sourceLabel: sourceLabel,
+  isMock: isMock
+}) %>
+
+{{each neighbors n i}}
+<div class="neighbor-card">
+  <div class="n-head">
+    <div>
+      <span class="n-name">{{n.name}}</span>
+      <span class="n-job">{{n.job}}</span>
+    </div>
+    <div class="n-badges">
+      <span class="badge gold">生日 {{n.birthday}}</span>
+      {{if n.countdownText}}
+      <span class="badge mint">{{n.countdownText}}</span>
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="n-grid">
+    <div><span class="k">解锁方式：</span>{{n.unlock}}</div>
+    <div><span class="k">友邻增益：</span>{{n.buff}}</div>
+    <div><span class="k">喜好礼物：</span>{{n.giftLikes.join('、')}}</div>
+    <div><span class="k">不喜礼物：</span>{{n.giftDislikes.join('、')}}</div>
+    <div class="full"><span class="k">专属委托：</span>{{n.commission.desc}}（{{n.commission.unlockHeart}} 心解锁 / 每日限 {{n.commission.dailyLimit}} 次）</div>
+  </div>
+
+  <div class="n-foot">
+    <span>{{n.verified === 'official' ? '官方公开设定' : '三测/公开整理'}}</span>
+  </div>
+</div>
+{{/each}}
+{{/block}}

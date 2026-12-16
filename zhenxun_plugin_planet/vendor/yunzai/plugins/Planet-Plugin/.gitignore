@@ -1,0 +1,14 @@
+.vscode
+.VSCodeCounter
+*.css.map
+resources/**/*.css
+config/**/*.*
+
+.DS_Store
+
+data/**/*.*
+
+/node_modules
+/dist
+/test
+pnpm-lock.yaml
