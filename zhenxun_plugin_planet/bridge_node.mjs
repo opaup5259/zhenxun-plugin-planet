@@ -25,6 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import schedule from 'node-schedule';
 import YAML from 'yaml';
 import { createRenderer } from './render_node.mjs';
+import { buildPlanetHelp } from './help_node.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PLUGIN_ROOT = path.join(HERE, 'vendor', 'yunzai', 'plugins', 'Planet-Plugin');
@@ -458,6 +459,14 @@ function matchRule(e) {
 
 async function dispatch(e) {
   const replies = e._replies;
+  // p帮助改用纯文字分级/分页，不走上游的图片渲染。
+  const helpReply = buildPlanetHelp(e);
+  if (helpReply) {
+    const started = Date.now();
+    await e.reply(helpReply);
+    logAt('INFO', [`[帮助][文本] ${Date.now() - started}ms`]);
+    return { matched: true, handled: true, replies };
+  }
   for (const entry of instances) {
     const { app } = entry;
     if (app.event && !eventMatches({ event: app.event }, e)) continue;

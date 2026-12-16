@@ -4,7 +4,7 @@
 
 > **维护说明：不保证持续维护。** 本项目按现状提供，不承诺跟进上游更新、修复所有问题或兼容未来的 zhenxun_bot / Planet-Plugin 版本；issue 和 PR 不保证及时处理。
 
-**版本 0.2.2** · 在 zhenxun_bot 外面套一层 Python 插件 + Node 常驻桥接进程，原插件的 `dist/` 与 `resources/` 一行不改。已在 Windows 本地自测，也在 Linux 的 zhenxun_bot（OneBot v11）上部署验证过；不同环境仍可能出问题，见文末「验证与已知薄弱点」。
+**版本 0.3.0** · 在 zhenxun_bot 外面套一层 Python 插件 + Node 常驻桥接进程，原插件的 `dist/` 与 `resources/` 一行不改。已在 Windows 本地自测，也在 Linux 的 zhenxun_bot（OneBot v11）上部署验证过；不同环境仍可能出问题，见文末「验证与已知薄弱点」。
 
 ---
 
@@ -34,6 +34,7 @@ vendor/yunzai/plugins/Planet-Plugin/    ← 原插件原样拷贝（dist / resou
 - **只命中才拦截**：先由本地正则快筛，再让 Node 走一遍原插件所有 rule。命中才 `block`，`p` 开头的普通聊天或无关指令会继续落到 zhenxun 的 AI（`advanced_ai` priority 999）等后续 matcher，不会吞消息。
 - **调度规则与 Yunzai 对齐**：按 `priority` 升序、`event` 过滤、`new RegExp(reg).test(e.msg)`、处理函数返回 `false` 继续下一个规则/插件。
 - **渲染也接上了**：`e.runtime.render` 用 `art-template` 渲染原插件模板，再用系统 Edge/Chrome（headless）截图 `#container`，默认输出 JPEG（`base64://`）。没有浏览器时自动退回文本（部分列表页会只剩「共 N 项」这类兜底）。
+- **p帮助 是文字版**：`bridge_node.mjs` 在调度前拦截帮助指令，`help_node.mjs` 读取上游 `helpRegistry`，按 账号 / 米游社 / 图鉴 / 社区 / 推送 分类并分页排版成纯文本（不再截图，手机端也能直接复制指令）。
 - **定时任务也接上了**：Node 侧用和 Yunzai 相同的 `node-schedule` 跑原插件 `this.task` 里的 cron；任务调用 `Bot.pickGroup(gid).sendMsg(...)` 时，桥接层以 stdout push 事件回传，Python 再通过 OneBot v11 的 `send_group_msg` / `send_private_msg` 发出去。zhenxun 启动时会预拉起 Node 进程，不用等第一条消息；`PLANET_BRIDGE_TASKS=0` 可关闭定时任务。
 - **原插件升级**：替换 `vendor/yunzai/plugins/Planet-Plugin` 目录即可，适配层不用跟着动（除非原插件新增了运行时全局/依赖）。
 
@@ -47,6 +48,7 @@ zhenxun_plugin_planet/               ← 整个目录拷进 zhenxun 的 plugins 
 ├── config.py                        Node 路径、超时、前缀快筛
 ├── bridge.py                        Python 侧 Node 子进程客户端
 ├── bridge_node.mjs                  Node 侧 Yunzai 垫片 + 调度主循环
+├── help_node.mjs                    p帮助 文字版（分类/分页/排版）
 ├── render_node.mjs                  art-template + puppeteer-core 截图渲染
 ├── package.json / package-lock.json
 ├── node_modules/                    依赖目录（源码仓库不提交；用 `npm ci` 生成）
@@ -123,11 +125,13 @@ which chromium chromium-browser google-chrome 2>/dev/null
 
    ```
    p帮助
+   p帮助 账号
+   p帮助 图鉴 2
    p图鉴 草鱼
    p海洋生物列表
    ```
 
-   能收到图（或文本）就通了。首次渲染会启动无头浏览器，第一张图会慢几秒。
+   能收到图（或文本）就通了。首次渲染会启动无头浏览器，第一张图会慢几秒；`p帮助` 已是纯文字，不会启动浏览器。
 
 6. 如果没反应，看 zhenxun 日志里 `planet_plugin` 相关行；Node 桥接的 stderr 会以 debug 级别进 zhenxun 日志（默认 `logger.debug("[planet-bridge] ...")`）。临时把 `PLANET_BRIDGE_RENDER=0` 可排除浏览器问题。
 
@@ -160,7 +164,7 @@ zhenxun 自己的 HTML 渲染配置 `HTMLRENDER_BROWSER_EXECUTABLE_PATH` 也会�
 p / P / planet / Planet / PLANET / #星布谷地 / #星布 / #杏鲍菇
 ```
 
-注意原插件帮助图里写的 `pp` 在 `rulePrefix` 里其实匹配不到（上游文案与正则不一致），本适配**沿用原样**，没有额外加 `pp`。
+注意原插件帮助里写的 `pp` 在 `rulePrefix` 里其实匹配不到（上游文案与正则不一致），本适配**沿用原样**，没有额外加 `pp`。`p帮助` 现在是纯文字版，支持 `p帮助 <分类> [页码]`（如 `p帮助 账号`、`p帮助 图鉴 2`）。
 
 ---
 
@@ -187,9 +191,10 @@ p / P / planet / Planet / PLANET / #星布谷地 / #星布 / #杏鲍菇
 - `nonebot.load_plugin("zhenxun_plugin_planet")` 真实加载并检查 `PluginMetadata`；
 - `_to_bridge_event` 事件形状（群聊/私聊/@bot/主人识别）；
 - `_is_planet_command` 命中与放行（`p帮助`、`p 你好`、`p不存在的指令`、`#星布谷地帮助`、@bot、私聊）；
-- Node `match` / `dispatch`：`p帮助`、`p图鉴 草鱼`、`p海洋生物列表` 均产出图片，`p` 与 `p 你好` 不误拦；
+- Node `match` / `dispatch`：`p帮助`、`p帮助 账号`、`p帮助 图鉴 2` 走文字分类/分页；`p图鉴 草鱼`、`p海洋生物列表` 仍产出图片，`p` 与 `p 你好` 不误拦；
+- `p帮助` 文字版断言：五个分类、详情分隔线/标题/反引号指令/描述、图鉴与社区分页、推送条目、未知分类与页码越界；
 - 渲染产物是 `base64://` 且 `p图鉴 草鱼` 单图约 29 万字符 base64（JPEG 默认）；
-- `_handle_planet` 经 `MessageSegment.image` 调 `bot.send`（群聊 / 私聊）；
+- `_handle_planet` 调 `bot.send`：`p图鉴 草鱼` 群聊发图片，`p帮助` 私聊发文字帮助；
 - 定时任务清单：Node 返回 4 个原插件任务，`scheduled: true`（`PLANET_BRIDGE_TASKS=0` 时不要求）；
 - 主动推送：临时给测试配置加入 `vegOnGroups: ["12345"]`，`runTask("Planet-Plugin菜价刷新提醒")` 触发 `Bot.gl` → `Bot.pickGroup(12345).sendMsg()` → stdout push → Python `_on_planet_push` → 假 OneBot Bot 的 `send_group_msg`，断言群号与文案；测试前后还原 `subscribe.yaml`。
 
@@ -221,6 +226,7 @@ $env:PYTHONIOENCODING='utf-8'; $env:PYTHONUTF8='1'
 - 反向验证做过：`PLANET_BRIDGE_RENDER=0` 时图片断言变红，恢复后变绿。
 - Linux 实机验证（0.2.1）：在 zhenxun_bot / OpenCloudOS 9 / OneBot v11 环境完成部署，插件加载、Node 桥接启动、4 个定时任务注册和 `p图鉴 草鱼` 渲染出图均通过（Node 24 + Playwright Chromium 1200）。其他发行版 / Node 版本没有逐一覆盖；渲染失败先看 `PLANET_CHROME` 与日志，定时任务注意进程时区。
 - 0.2.2 修复：`render_node.mjs` 在把资源磁盘路径换成 `file://` URL 时，会识别 `getImg()` 已经带 `file://` 的图片地址，不再拼出 `file://file://...` 的坏地址；`p花卉列表` 在 Windows 本地和 Linux 实机都验证 120 张图片全部加载成功（Node 24 + Edge/Chromium）。
+- 0.3.0 变更：`p帮助` 从图片改为纯文字版；`help_node.mjs` 按 账号 / 米游社 / 图鉴 / 社区 / 推送 分级，详情按 5 条/页分页（`p帮助 <分类> [页码]`），每条为「分割线 + 标题 + 反引号指令 + 描述 + 分割线」；指令清单实时读取上游 `helpRegistry`。
 - **没有直接目视渲染图**（受限的验证环境里看不了图）：用 PNG/JPEG 头、尺寸和像素颜色分布核对了「不是白图、CSS 背景生效」；图里文字/图片是否正确请以实际发到 QQ 的效果为准。
 - **没有在真实 QQ / NapCat 里发送过消息**：验证到 `bot.send(Message)` 和 OneBot v11 连接/出图。大图通过 OneBot 传输的实际表现（尤其 100+ 项的列表图，JPEG 后约 1MB 内）未实测；如遇发送失败，可调低质量或改用 PNG 观察。
 - **原插件部分数据路径**：`p菜谱 清炖草鱼汤` 在开发机上返回「未找到」（原插件 data-full 里没有该名称，可能是上游数据版本差异），与本适配无关。
@@ -230,7 +236,7 @@ $env:PYTHONIOENCODING='utf-8'; $env:PYTHONUTF8='1'
 
 ## 10. 更新原插件
 
-> 升级（包括旧版 → 0.2.1 / 0.2.2）前先备份 `zhenxun_plugin_planet/vendor/yunzai/plugins/Planet-Plugin/config/` 和 `zhenxun_plugin_planet/vendor/yunzai/data/Planet-Plugin/`。新包不带 `config/`（首次启动会从 `defSet/` 生成默认值），覆盖后把旧 `config/` 放回去，否则 `p提醒` / `p资讯订阅` 的群开关会重置；`data/` 里是账号绑定和资讯推送进度。
+> 升级（包括旧版 → 0.2.1 / 0.2.2 / 0.3.0）前先备份 `zhenxun_plugin_planet/vendor/yunzai/plugins/Planet-Plugin/config/` 和 `zhenxun_plugin_planet/vendor/yunzai/data/Planet-Plugin/`。新包不带 `config/`（首次启动会从 `defSet/` 生成默认值），覆盖后把旧 `config/` 放回去，否则 `p提醒` / `p资讯订阅` 的群开关会重置；`data/` 里是账号绑定和资讯推送进度。
 
 ```bash
 # 以服务器实际 zhenxun 路径为准

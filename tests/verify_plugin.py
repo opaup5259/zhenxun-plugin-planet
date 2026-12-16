@@ -136,7 +136,11 @@ async def _main_bridge(Message, MessageSegment):
     OKS.append("NoneBot Rule -> 命中/放行、@bot、私聊、# 前缀 ok")
 
     results = {}
-    for text in ("p帮助", "p图鉴 草鱼", "p海洋生物列表", "p", "p 你好"):
+    for text in (
+        "p帮助", "p帮助 账号", "p帮助 图鉴", "p帮助 图鉴 2",
+        "p帮助 社区 4", "p帮助 推送", "p帮助 不存在", "p帮助 账号 2",
+        "p图鉴 草鱼", "p海洋生物列表", "p", "p 你好",
+    ):
         ev = make_event(text)
         payload = P._to_bridge_event(ev)
         matched = await P.planet_bridge.match(payload)
@@ -151,6 +155,67 @@ async def _main_bridge(Message, MessageSegment):
     assert results["p图鉴 草鱼"][1]["replies"], "p图鉴 草鱼 没有回复"
     assert results["p"][0] is False, "p 不应命中"
     assert results["p 你好"][0] is False, "p 你好 不应命中"
+
+    def _text_reply(text):
+        out = results[text][1]
+        kinds = []
+        texts = []
+        for r in out.get("replies", []):
+            for s in r.get("segments") or []:
+                kinds.append(s.get("type"))
+                if s.get("type") == "text":
+                    texts.append(str((s.get("data") or {}).get("text") or ""))
+        return kinds, "\n".join(texts)
+
+    help_kinds, help_text = _text_reply("p帮助")
+    assert help_kinds == ["text"], help_kinds
+    assert "星布谷地 · 指令帮助" in help_text, help_text[:120]
+    for category in ("账号", "米游社", "图鉴", "社区", "推送"):
+        assert f"`p帮助 {category}`" in help_text, category
+    assert "`p帮助 [分类] [页码]`" in help_text
+    assert help_text.count("━━━━━━━━━━━━━━") >= 7
+
+    account_kinds, account_text = _text_reply("p帮助 账号")
+    assert account_kinds == ["text"], account_kinds
+    for expected in (
+        "✦ 绑定游戏信息",
+        "`p绑定 [游戏名] <UID> <星空码>`",
+        "游戏名选填；同一 QQ 可绑定多个账号",
+        "第 1/1 页 · 共 5 条",
+    ):
+        assert expected in account_text, expected
+
+    codex_kinds, codex_text = _text_reply("p帮助 图鉴")
+    assert codex_kinds == ["text"], codex_kinds
+    assert "共 9 条 · 第 1/2 页" in codex_text, codex_text[:120]
+    assert "下一页 `p帮助 图鉴 2`" in codex_text
+    cod_kinds, cod_text = _text_reply("p帮助 图鉴 2")
+    assert cod_kinds == ["text"], cod_kinds
+    assert "共 9 条 · 第 2/2 页" in cod_text
+    assert "菜谱图鉴" in cod_text
+    assert "上一页 `p帮助 图鉴 1`" in cod_text
+
+    community_kinds, community_text = _text_reply("p帮助 社区 4")
+    assert community_kinds == ["text"], community_kinds
+    assert "共 17 条 · 第 4/4 页" in community_text
+    assert "今日菜价" in community_text
+    assert "上一页 `p帮助 社区 3`" in community_text
+
+    push_kinds, push_text = _text_reply("p帮助 推送")
+    assert push_kinds == ["text"], push_kinds
+    for expected in ("提醒设置", "活动提醒", "菜价刷新提醒", "活动截止提醒", "资讯订阅"):
+        assert expected in push_text, expected
+    assert "`p提醒 开 活动`" in push_text
+    assert "`p资讯订阅`" in push_text
+
+    unknown_kinds, unknown_text = _text_reply("p帮助 不存在")
+    assert unknown_kinds == ["text"], unknown_kinds
+    assert "未找到分类「不存在」" in unknown_text
+    assert "可用分类：账号 / 米游社 / 图鉴 / 社区 / 推送" in unknown_text
+    page_kinds, page_text = _text_reply("p帮助 账号 2")
+    assert page_kinds == ["text"], page_kinds
+    assert "没有第 2 页" in page_text
+    OKS.append("p帮助 -> 文字版分类/详情/分页/未知分类/页码越界 ok")
 
     def _seg_types(text):
         out = results[text][1]
@@ -185,8 +250,9 @@ async def _main_bridge(Message, MessageSegment):
     first_msg = sent[0][1]
     assert len(first_msg) == 1 and first_msg[0].type == "image", repr(first_msg)[:120]
     await P._handle_planet(FakeBot(), make_event("p帮助", private=True))
-    assert sent[-1][0] == "private" and sent[-1][1][0].type == "image"
-    OKS.append("handler -> p图鉴 草鱼 群聊发图、p帮助 私聊发图 ok")
+    assert sent[-1][0] == "private" and sent[-1][1][0].type == "text", repr(sent[-1][1])[:120]
+    assert "星布谷地 · 指令帮助" in str(sent[-1][1][0])
+    OKS.append("handler -> p图鉴 草鱼 群聊发图、p帮助 私聊发文字帮助 ok")
 
     # 定时任务：清单来自原插件 this.task；runTask 与主动推送走 Node -> Python 事件
     task_list = await P.planet_bridge.tasks()

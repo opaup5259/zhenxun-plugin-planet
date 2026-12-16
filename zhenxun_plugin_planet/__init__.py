@@ -36,13 +36,13 @@ __plugin_meta__ = PluginMetadata(
     description="云崽 Planet-Plugin 的 zhenxun_bot 外层适配（原插件 dist 零改动，Node 桥接）",
     usage=(
         "沿用原插件指令：前缀 p / P / planet / Planet / PLANET / #星布谷地 / #星布 / #杏鲍菇，"
-        "例如 p帮助、p图鉴 草鱼、p海洋生物列表、p绑定 <UID> <星空码>"
+        "例如 p帮助、p帮助 账号、p图鉴 草鱼、p海洋生物列表、p绑定 <UID> <星空码>"
     ),
     extra=PluginExtraData(
         author="Petitopia（Planet-Plugin）/ zhenxun 外层适配",
-        version="0.2.2",
+        version="0.3.0",
         commands=[
-            Command(command="p帮助", description="查看星布谷地指令帮助"),
+            Command(command="p帮助", description="查看星布谷地指令帮助（文字版，p帮助 <分类> [页码]）"),
             Command(command="p图鉴 <名称>", description="查询物品 / 生物 / 花卉 / 菜谱 / 作物"),
             Command(command="p绑定 <UID> <星空码>", description="绑定星布谷地账号"),
         ],    ).to_dict(),

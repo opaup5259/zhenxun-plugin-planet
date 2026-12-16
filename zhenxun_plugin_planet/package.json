@@ -1,6 +1,6 @@
 {
   "name": "zhenxun-plugin-planet",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "zhenxun_bot 外层适配：通过 Node 桥接原样运行 Planet-Plugin (Yunzai) 的编译产物",
