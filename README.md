@@ -177,7 +177,6 @@ p / P / planet / Planet / PLANET / #星布谷地 / #星布 / #杏鲍菇
 - **外链图片/接口**：原插件会访问 `xbgd.sanha2333.cn`、`bugubook`、`gameta.gg` 等外部数据/图片源。大陆服务器上若 `gameta.gg` 等外链不通，渲染图里对应图片会缺（每张图最多等 4 秒，不会卡死）；依赖 API 的指令在该网络不通时仍会失败并回退提示。
 - **无头浏览器资源占用**：浏览器进程常驻，约占 100–300MB 内存；图鉴/列表渲染单张耗时数秒。服务器内存紧张可设 `PLANET_BRIDGE_RENDER=0` 关闭渲染（功能降级为文字）。
 - **账号/配置数据位置**：绑定信息等写在 `vendor/yunzai/data/Planet-Plugin/`，配置文件在 `vendor/yunzai/plugins/Planet-Plugin/config/`。迁移/备份时请带上这两个目录。
-- **未实现**：MaiBot 适配（你最终选的是 zhenxun_bot / OneBot v11）。
 
 ---
 
