@@ -4,7 +4,7 @@
 
 > **维护说明：不保证持续维护。** 本项目按现状提供，不承诺跟进上游更新、修复所有问题或兼容未来的 zhenxun_bot / Planet-Plugin 版本；issue 和 PR 不保证及时处理。
 
-**版本 0.2.1** · 在 zhenxun_bot 外面套一层 Python 插件 + Node 常驻桥接进程，原插件的 `dist/` 与 `resources/` 一行不改。已在 Windows 本地自测，也在 Linux 的 zhenxun_bot（OneBot v11）上部署验证过；不同环境仍可能出问题，见文末「验证与已知薄弱点」。
+**版本 0.2.2** · 在 zhenxun_bot 外面套一层 Python 插件 + Node 常驻桥接进程，原插件的 `dist/` 与 `resources/` 一行不改。已在 Windows 本地自测，也在 Linux 的 zhenxun_bot（OneBot v11）上部署验证过；不同环境仍可能出问题，见文末「验证与已知薄弱点」。
 
 ---
 
@@ -221,6 +221,7 @@ $env:PYTHONIOENCODING='utf-8'; $env:PYTHONUTF8='1'
 - 定时任务实测：`verify_plugin.py` 里 `tasks` 返回 4 个任务且全部已排程，手动执行菜价提醒任务能经协议推送到假 Bot；另外把更新任务 cron 临时改成每秒一次，确认 `node-schedule` 到点真的触发了任务（日志有「定时任务开始/完成」），测试完已还原配置。
 - 反向验证做过：`PLANET_BRIDGE_RENDER=0` 时图片断言变红，恢复后变绿。
 - Linux 实机验证（0.2.1）：在 zhenxun_bot / OpenCloudOS 9 / OneBot v11 环境完成部署，插件加载、Node 桥接启动、4 个定时任务注册和 `p图鉴 草鱼` 渲染出图均通过（Node 24 + Playwright Chromium 1200）。其他发行版 / Node 版本没有逐一覆盖；渲染失败先看 `PLANET_CHROME` 与日志，定时任务注意进程时区。
+- 0.2.2 修复：`render_node.mjs` 在把资源磁盘路径换成 `file://` URL 时，会识别 `getImg()` 已经带 `file://` 的图片地址，不再拼出 `file://file://...` 的坏地址；`p花卉列表` 在 Windows 本地和 Linux 实机都验证 120 张图片全部加载成功（Node 24 + Edge/Chromium）。
 - **没有直接目视渲染图**（受限的验证环境里看不了图）：用 PNG/JPEG 头、尺寸和像素颜色分布核对了「不是白图、CSS 背景生效」；图里文字/图片是否正确请以实际发到 QQ 的效果为准。
 - **没有在真实 QQ / NapCat 里发送过消息**：验证到 `bot.send(Message)` 和 OneBot v11 连接/出图。大图通过 OneBot 传输的实际表现（尤其 100+ 项的列表图，JPEG 后约 1MB 内）未实测；如遇发送失败，可调低质量或改用 PNG 观察。
 - **原插件部分数据路径**：`p菜谱 清炖草鱼汤` 在开发机上返回「未找到」（原插件 data-full 里没有该名称，可能是上游数据版本差异），与本适配无关。
@@ -230,7 +231,7 @@ $env:PYTHONIOENCODING='utf-8'; $env:PYTHONUTF8='1'
 
 ## 10. 更新原插件
 
-> 升级（包括旧版 → 0.2.1）前先备份 `zhenxun_plugin_planet/vendor/yunzai/plugins/Planet-Plugin/config/` 和 `zhenxun_plugin_planet/vendor/yunzai/data/Planet-Plugin/`。新包不带 `config/`（首次启动会从 `defSet/` 生成默认值），覆盖后把旧 `config/` 放回去，否则 `p提醒` / `p资讯订阅` 的群开关会重置；`data/` 里是账号绑定和资讯推送进度。
+> 升级（包括旧版 → 0.2.1 / 0.2.2）前先备份 `zhenxun_plugin_planet/vendor/yunzai/plugins/Planet-Plugin/config/` 和 `zhenxun_plugin_planet/vendor/yunzai/data/Planet-Plugin/`。新包不带 `config/`（首次启动会从 `defSet/` 生成默认值），覆盖后把旧 `config/` 放回去，否则 `p提醒` / `p资讯订阅` 的群开关会重置；`data/` 里是账号绑定和资讯推送进度。
 
 ```bash
 # 以服务器实际 zhenxun 路径为准

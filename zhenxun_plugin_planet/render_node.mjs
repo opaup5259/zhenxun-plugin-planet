@@ -160,9 +160,15 @@ export function createRenderer({ pluginRoot, enabled = true }) {
       if (!fs.existsSync(tplFile)) throw new Error(`模板不存在: ${tplFile}`);
 
       let html = template(tplFile, data);
-      // 页面里 sys.resourcesPath 是磁盘路径，浏览器里换成 file:// URL
+      // 页面里的资源路径要换成 file:// URL。注意 getImg() 已经返回了 file://<磁盘路径>，
+      // 只替换磁盘路径前缀会把 file:// 前缀叠成 file://file://...，导致图片全部加载失败。
+      // 三种形态都要识别：file:///<磁盘路径>、file://<磁盘路径>、<磁盘路径>。
       const resUrl = pathToFileURL(resourcesPath).href.replace(/\/?$/, '/');
-      html = html.split(resPath).join(resUrl);
+      const resPathRe = resPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      html = html.replace(
+        new RegExp(`file:///${resPathRe}|file://${resPathRe}|${resPathRe}`, 'g'),
+        resUrl,
+      );
       dbg('模板完成', renderPath, 'html长度', html.length);
 
       fs.mkdirSync(tmpDir, { recursive: true });
@@ -190,7 +196,7 @@ export function createRenderer({ pluginRoot, enabled = true }) {
         );
         dbg('页面打开', renderPath);
         // 等图片/字体；外链图挂了也不影响截图
-        await withTimeout(
+        const imageStats = await withTimeout(
           page.evaluate(async () => {
             try {
               await Promise.race([
@@ -210,10 +216,25 @@ export function createRenderer({ pluginRoot, enabled = true }) {
                     }),
               ),
             );
+            const imgs = Array.from(document.images || []);
+            return {
+              total: imgs.length,
+              broken: imgs
+                .filter((img) => img.complete && !img.naturalWidth)
+                .map((img) => img.src)
+                .slice(0, 3),
+            };
           }),
           7000,
           '等待图片/字体',
-        ).catch(() => {});
+        ).catch(() => null);
+        if (imageStats) {
+          dbg(
+            '图片',
+            `${imageStats.total} 张，未加载 ${imageStats.broken.length} 张`,
+            imageStats.broken.join(' '),
+          );
+        }
         dbg('资源等待完成', renderPath);
         const handle = await withTimeout(
           (async () => (await page.$('#container')) || (await page.$('body')))(),

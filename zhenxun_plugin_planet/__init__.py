@@ -40,7 +40,7 @@ __plugin_meta__ = PluginMetadata(
     ),
     extra=PluginExtraData(
         author="Petitopia（Planet-Plugin）/ zhenxun 外层适配",
-        version="0.2.1",
+        version="0.2.2",
         commands=[
             Command(command="p帮助", description="查看星布谷地指令帮助"),
             Command(command="p图鉴 <名称>", description="查询物品 / 生物 / 花卉 / 菜谱 / 作物"),
